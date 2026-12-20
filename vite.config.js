@@ -44,7 +44,10 @@ export default defineConfig({
         // Chromium (Windows) vs WebKit (macOS/Linux) targets.
         target:
             process.env.TAURI_ENV_PLATFORM === 'windows' ? 'chrome105' : 'safari13',
-        minify: !process.env.TAURI_ENV_DEBUG ? 'esbuild' : false,
+        // Vite 8 ships the oxc minifier. Requesting 'esbuild' required an
+        // optional peer dependency that was not installed, which broke the
+        // build. `true` selects the default (oxc) minifier.
+        minify: !process.env.TAURI_ENV_DEBUG,
         sourcemap: !!process.env.TAURI_ENV_DEBUG,
 
         // Match tauri.conf.json -> build.frontendDist

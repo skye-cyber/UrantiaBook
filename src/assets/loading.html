@@ -1,24 +1,194 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>UBook - Loading...</title>
-  <link href="../styles/loader.css" rel="stylesheet" >
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Urantia Book</title>
+    <style>
+        :root {
+            --bg: #f5f1e8;
+            --surface: #fcfaf4;
+            --text: #211f2b;
+            --muted: #757181;
+            --primary: #33477f;
+            --accent: #a47b2c;
+            color-scheme: light;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0f1117;
+                --surface: #161923;
+                --text: #ece8dd;
+                --muted: #9793a1;
+                --primary: #97a8f2;
+                --accent: #d8b36a;
+                color-scheme: dark;
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+        }
+
+        body {
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg);
+            color: var(--text);
+            font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            padding:
+                max(1rem, env(safe-area-inset-top))
+                max(1rem, env(safe-area-inset-right))
+                max(1rem, env(safe-area-inset-bottom))
+                max(1rem, env(safe-area-inset-left));
+            user-select: none;
+        }
+
+        .card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+            text-align: center;
+        }
+
+        .mark {
+            width: 64px;
+            height: 64px;
+            color: var(--primary);
+            animation: breathe 2.6s ease-in-out infinite;
+        }
+
+        .mark .orbit {
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.6;
+            opacity: 0.55;
+            transform-origin: 32px 32px;
+            animation: orbit 9s linear infinite;
+        }
+
+        .mark .dot {
+            fill: var(--accent);
+        }
+
+        h1 {
+            margin: 0;
+            font-family: ui-serif, Georgia, "Times New Roman", serif;
+            font-size: 1.6rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        p {
+            margin: 4px 0 0;
+            font-size: 0.68rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+            font-size: 0.75rem;
+            color: var(--muted);
+        }
+
+        .dots {
+            display: inline-flex;
+            gap: 4px;
+        }
+
+        .dots span {
+            width: 4px;
+            height: 4px;
+            border-radius: 999px;
+            background: currentColor;
+            animation: pulse 1.2s ease-in-out infinite;
+        }
+
+        .dots span:nth-child(2) {
+            animation-delay: 0.15s;
+        }
+
+        .dots span:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        @keyframes breathe {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.9;
+            }
+
+            50% {
+                transform: scale(1.04);
+                opacity: 1;
+            }
+        }
+
+        @keyframes orbit {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 0.25;
+                transform: translateY(0);
+            }
+
+            50% {
+                opacity: 1;
+                transform: translateY(-2px);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .mark,
+            .mark .orbit,
+            .dots span {
+                animation: none;
+            }
+        }
+    </style>
 </head>
-<body class="flex items-center justify-center min-h-screen bg-[#009db9] text-white font-sans rounded-lg">
-  <div class="relative w-64 h-64 p-4 rounded-full bg-[#aaffff] shadow-md flex items-center justify-center shadow-centered-lg shadow-[#5500ff]/40">
-    <div class="relative w-32 h-32 bg-white/0 rounded-full">
-      <div class="relative w-32 h-32 border-4 border-transparent border-t-blue-500 rounded-full animate-spin-200">
 
-      </div>
-      <section class="absolute top-[7%] left-[7%] transform -translate-x-1/2 -translate-y-1/2 animate-spin-200 w-28 h-28 rounded-full" style="background: conic-gradient(from 180deg, #2ed573, #ffdd59)">
-
-      </section>
-      <img src="./ubook.png" alt="" class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-24 h-24 z-10">
-    </div>
-    <div class="absolute bottom-8 text-xl text-indigo-500">UBook</div>
-    <div class="absolute bottom-2 mt-2 text-sm text-gray-600">Loading... </div>
-  </div>
+<body>
+    <main class="card" role="status" aria-live="polite">
+        <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="32" r="11" fill="currentColor" />
+            <ellipse class="orbit" cx="32" cy="32" rx="27" ry="13" transform="rotate(-24 32 32)" />
+            <circle class="dot" cx="53" cy="19" r="4" />
+        </svg>
+        <div>
+            <h1>Urantia</h1>
+            <p>The Urantia Book</p>
+        </div>
+        <div class="status">
+            <span class="dots" aria-hidden="true"><span></span><span></span><span></span></span>
+            Opening your library…
+        </div>
+    </main>
 </body>
+
 </html>

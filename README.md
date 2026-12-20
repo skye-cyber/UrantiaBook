@@ -45,14 +45,23 @@ and iOS from the same codebase.
 ## Features
 
 - **Offline access** — the full book ships with the app; no internet needed.
-- **Fast full-text search** — powered by `lunr`, indexed at build time.
-- **Bookmarks** — mark any paper or section and jump back with one tap.
-- **Favourites** — a separate collection for passages you revisit often.
-- **Notes** — attach personal notes to any passage; view them all in one place.
-- **Customisable reading** — font family, font size, light/dark themes.
-- **Read aloud** — text-to-speech with a robotic (fast) and a natural (slow) engine.
+- **Resume where you left off** — your section *and* scroll position are restored on restart.
+- **Fast search** — `Ctrl/Cmd+K` opens a command palette; the Lunr index is built once per
+  session in the background while instant substring results are shown. Typing a
+  reference such as `32:2.3` jumps straight there.
+- **Bookmarks, favourites, notes and highlights** — one Saved library, with editable notes
+  and jump-to-reference.
+- **Back up and restore** — one file with settings, reading position, history, saved items
+  and highlights, for moving to a new device.
+- **Customisable reading** — four reading themes, font family, text size, line spacing,
+  line width, justification, and light/dark/system app themes.
+- **Read aloud** — native text-to-speech, chunked to the engine's limit, with speed control.
+- **Safe on every screen** — safe-area aware layout for notched phones and desktop windows.
 - **Cross-platform** — Windows, macOS, Linux, Android, and iOS from one codebase.
 - **Small binaries** — Tauri uses the OS webview instead of bundling Chromium.
+
+The redesign is documented in [docs/REDESIGN.md](docs/REDESIGN.md): what was observed,
+the new information architecture, the design tokens, and the decisions behind them.
 
 ## Technologies Used
 
@@ -60,11 +69,11 @@ and iOS from the same codebase.
 |---|---|
 | App shell | **Tauri 2** (Rust) |
 | Frontend | **React 19** + **TypeScript** |
-| Styling | **Tailwind CSS** + **MUI** icons |
+| Styling | **Tailwind CSS v4** (icons are inline SVG) |
 | Bundler | **Vite** |
-| Search index | **lunr** |
+| Search index | **lunr**, built once per session |
 | Native logic | **Rust** (`src-tauri/`) |
-| Persistence | JSON files under the app data directory |
+| Persistence | Tauri store plugin + native JSON files under the app data directory |
 | Content | Bundled JSON (Urantia Book text) |
 
 ## Installation & Setup
@@ -101,8 +110,10 @@ npm run dev:tauri        # launches the Tauri dev window
 ```
 
 `npm run dev:tauri` starts the Vite dev server and the native Tauri window
-together. Use `npm run dev:react` alone only if you're working on the UI in a
-browser; Tauri commands won't be available there.
+together. `npm run dev:web` runs the UI alone in a browser: content is read
+from `src/assets/files` and persistence falls back to `localStorage`, so the
+reading experience can be developed without a Tauri window (native TTS and the
+Rust-backed file APIs are unavailable there).
 
 ### Build for production
 
@@ -213,23 +224,21 @@ adb shell rm /sdcard/fav.json /sdcard/bookmark.json /sdcard/notes.json
 
 ## UI Overview
 
-1. Overview
-   ![dark-overview](public/docs/overview-dark.png "overview")
-   ![light-overview](public/docs/overview-light.png "overview")
+The app is organised around four destinations:
 
-2. Settings
-   ![settings](public/docs/settings.png "settings")
+| Destination | What it does |
+|---|---|
+| **Home** | Continue reading, recently read, the five parts, saved-item shortcuts, a random passage |
+| **Read** | The reader: paper and section text, typography controls, selection actions, previous/next |
+| **Saved** | Bookmarks, favourites, notes and highlights in one filterable library |
+| **Settings** | Appearance, reading, search, audio, data and about |
 
-3. Notes
-   ![notes-preview](public/docs/notes.png "notes-preview")
+Search (`Ctrl/Cmd+K`) and the table of contents are global overlays available from
+every screen. On phones the four destinations live in a bottom navigation bar; on
+desktop they sit in a persistent sidebar next to the contents tree.
 
-4. Content selector
-   ![content_selectorpreview](public/docs/content_selector.png "content_selector")
----
-5. Mobile dark
-   ![mobile-app-preview](public/docs/mobile-dark.png "mobile app")
-6. Mobile light
-   ![mobile-app-preview](public/docs/mobile-light.png "mobile app")
+The old screenshots in `public/docs/` predate the redesign; [docs/REDESIGN.md](docs/REDESIGN.md)
+describes the current interface.
 
    
 ## Contributing

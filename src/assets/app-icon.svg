@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Rounded square with transparent corners: the OS shows a shape, not a block. -->
+  <rect x="0" y="0" width="1024" height="1024" rx="224" ry="224" fill="#33477F"/>
+  <g transform="translate(512 512)">
+    <ellipse rx="356" ry="170" fill="none" stroke="#F5F1E8" stroke-width="38" opacity="0.7" transform="rotate(-24)"/>
+    <circle r="148" fill="#F5F1E8"/>
+    <circle cx="320" cy="-48" r="52" fill="#D8B36A"/>
+  </g>
+</svg>

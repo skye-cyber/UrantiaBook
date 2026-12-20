@@ -8,7 +8,9 @@
     "target": "ES2022",
 
     // ---- Root/output ----
-    "rootDir": "./src/common",
+    // src/common imports src/Globals (event bus), so the root must cover both.
+    // tsc is type-check only here; Vite produces the actual bundle.
+    "rootDir": "./src",
     // "outDir": "./dist/common",  // not needed: Vite bundles; tsc is type-check only
 
     // ---- Environment: webview = browser + Web APIs ----

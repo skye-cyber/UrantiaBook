@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import { useTheme } from '../Themes/useThemeHeadless';
 import { waitForElement } from '../../../common/syscore/dom_utils';
 import { StateManager } from '../../../common/syscore/StatesManager';

@@ -1,17 +1,29 @@
-// tsconfig.renderer.json - Renderer (React/TSX/TSX)
+// tsconfig.ui.json - React UI (TS/TSX checked, JS/JSX consumed as-is)
 {
   "extends": "./tsconfig.base.json",
   "compilerOptions": {
-    "module": "ESNext", //ES2022
-    "moduleResolution": "node",
-    //"outDir": "./dist/ui",
-    "rootDir": "./src/ui",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "rootDir": "./src",
     "lib": ["DOM", "DOM.Iterable", "ESNext"],
     "jsx": "react-jsx",
-    "tsx": "react-tsx",
-    "types": ["react", "react-dom"],
-    "allowSyntheticDefaultImports": true
+    "types": ["react", "react-dom", "vite/client"],
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+
+    // The UI is a mix of legacy JS/JSX and the new TS app. Consume JS without
+    // type-checking it, and tolerate untyped legacy modules.
+    "allowJs": true,
+    "checkJs": false,
+    "noImplicitAny": false,
+
+    // main.tsx imports './App.jsx' with an explicit extension.
+    "allowImportingTsExtensions": true,
+
+    // Type-check only: Vite emits the bundle.
+    "noEmit": true,
+    "declaration": false,
+    "declarationMap": false
   },
   "include": ["src/ui/**/*"]
-  //"exclude": []
 }

@@ -1,6 +1,6 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
-import App from './App.jsx';
+import App from './app/App';
 import { invoke } from '@tauri-apps/api/core';
 
 // Optimized mounting with better error handling and performance
@@ -26,8 +26,9 @@ const mountApp = async () => {
         const root = createRoot(container);
         root.render(React.createElement(App));
         // after ReactDOM.createRoot(...).render(...)
-        requestAnimationFrame(async () => {
-            await invoke('show_main_window');
+        requestAnimationFrame(() => {
+            // Only exists inside Tauri; browser preview ignores the failure.
+            void invoke('show_main_window').catch(() => {});
         });
         //         console.log('React app mounted successfully!');
 

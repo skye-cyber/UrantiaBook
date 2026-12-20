@@ -47,3 +47,6 @@ src/main/**/*.js
 /gen/
 *.lock
 keystore.properties
+
+# ui-shot artifacts
+.ui-shots/

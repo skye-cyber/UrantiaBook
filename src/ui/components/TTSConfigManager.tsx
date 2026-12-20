@@ -36,7 +36,6 @@ import {
     Warning as WarningIcon,
     Error as ErrorIcon,
     CheckCircle as CheckCircleIcon,
-    Help as HelpIcon,
     Close as CloseIcon,
     Save as SaveIcon,
     Terminal as TerminalIcon
