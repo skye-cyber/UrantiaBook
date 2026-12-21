@@ -31,6 +31,9 @@
     --ub-danger-soft: #f6e4e1;
     --ub-success: #2e6f54;
     --ub-success-soft: #e2efe8;
+    --ub-rose: #a84e6e;
+    --ub-rose-soft: #f6e4ea;
+    --ub-switch-on: #33477f;
 
     /* Safe areas: consumed only here, applied by layout primitives. */
     --safe-top: env(safe-area-inset-top, 0px);
@@ -76,6 +79,9 @@
     --ub-danger-soft: #3a2321;
     --ub-success: #7bc4a4;
     --ub-success-soft: #1c2f27;
+    --ub-rose: #e7a0b8;
+    --ub-rose-soft: #35222b;
+    --ub-switch-on: #4f63b0;
 
     color-scheme: dark;
 }
@@ -133,8 +139,14 @@
     --color-ub-danger-soft: var(--ub-danger-soft);
     --color-ub-success: var(--ub-success);
     --color-ub-success-soft: var(--ub-success-soft);
+    --color-ub-rose: var(--ub-rose);
+    --color-ub-rose-soft: var(--ub-rose-soft);
+    --color-ub-switch-on: var(--ub-switch-on);
     --color-ub-paper: var(--ub-paper-bg);
     --color-ub-paper-text: var(--ub-paper-text);
+    --color-ub-paper-muted: var(--ub-paper-muted);
+    --color-ub-paper-border: var(--ub-paper-border);
+    --color-ub-paper-highlight: var(--ub-paper-highlight);
 
     --font-ub-ui: var(--ub-font-ui);
     --font-ub-display: var(--ub-font-display);
@@ -170,6 +182,11 @@
         scroll-behavior: smooth;
     }
 
+    html {
+        /* No grey flash on tap; the UI supplies its own feedback. */
+        -webkit-tap-highlight-color: transparent;
+    }
+
     body {
         height: 100%;
         margin: 0;
@@ -181,6 +198,28 @@
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
         text-rendering: optimizeLegibility;
+    }
+
+    /* Touch: remove the double-tap delay and accidental label selection. */
+    button,
+    a,
+    [role="button"] {
+        touch-action: manipulation;
+    }
+
+    button,
+    [role="button"] {
+        -webkit-user-select: none;
+        user-select: none;
+    }
+
+    /* Form fields stay selectable and editable. */
+    input,
+    textarea,
+    select,
+    [contenteditable="true"] {
+        -webkit-user-select: text;
+        user-select: text;
     }
 
     #ui-root {

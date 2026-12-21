@@ -5,8 +5,15 @@
 
 import { useMemo, useState } from 'react';
 import { useApp } from '../state/AppContext';
-import { firstSectionOfPart, PART_META, randomSection, refProgress } from '../lib/book';
-import { partNumeral } from './BookTree';
+import {
+    firstSectionOfPart,
+    PART_META,
+    partMeta,
+    partNumeral,
+    paperLabel,
+    randomSection,
+    refProgress,
+} from '../lib/book';
 import { BrandMark } from './Shell';
 import { Button, Icon, Spinner, type IconName } from './ui';
 
@@ -66,11 +73,11 @@ export function Home() {
     const recent = history.slice(0, 4);
     const pct = progress ? Math.max(1, Math.round(refProgress(progress.ref) * 100)) : 0;
 
-    const libraryTiles: Array<{ tab: 'bookmarks' | 'favourites' | 'notes' | 'highlights'; icon: IconName; label: string; count: number }> = [
-        { tab: 'bookmarks', icon: 'bookmark', label: 'Bookmarks', count: bookmarks.length },
-        { tab: 'favourites', icon: 'heart', label: 'Favourites', count: favourites.length },
-        { tab: 'notes', icon: 'note', label: 'Notes', count: notes.length },
-        { tab: 'highlights', icon: 'highlight', label: 'Highlights', count: highlights.length },
+    const libraryTiles: Array<{ tab: 'bookmarks' | 'favourites' | 'notes' | 'highlights'; icon: IconName; label: string; count: number; tone: string }> = [
+        { tab: 'bookmarks', icon: 'bookmark', label: 'Bookmarks', count: bookmarks.length, tone: 'text-ub-primary' },
+        { tab: 'favourites', icon: 'heart', label: 'Favourites', count: favourites.length, tone: 'text-ub-rose' },
+        { tab: 'notes', icon: 'note', label: 'Notes', count: notes.length, tone: 'text-ub-success' },
+        { tab: 'highlights', icon: 'highlight', label: 'Highlights', count: highlights.length, tone: 'text-ub-accent' },
     ];
 
     return (
@@ -104,7 +111,9 @@ export function Home() {
                         <p className="mt-0.5 truncate text-[11.5px] text-ub-muted">
                             {resumeEntry
                                 ? `${resumeEntry.partTitle} · ${resumeEntry.paperTitle}`
-                                : 'The introduction to the Urantia Papers'}
+                                : progress
+                                    ? `${partMeta(progress.ref.partId).title} · ${paperLabel(progress.ref.paperId)}`
+                                    : 'The introduction to the Urantia Papers'}
                         </p>
                     </div>
 
@@ -218,9 +227,9 @@ export function Home() {
                                 }}
                                 className="flex flex-col items-start gap-1.5 rounded-ub-md border border-ub-border bg-ub-surface-raised px-3.5 py-3 text-left transition-colors hover:border-ub-border-strong hover:bg-ub-surface"
                             >
-                                <span className="flex items-center gap-1.5 text-ub-muted">
+                                <span className={`flex items-center gap-1.5 ${tile.tone}`}>
                                     <Icon name={tile.icon} size={14} />
-                                    <span className="text-[10.5px] font-medium">{tile.label}</span>
+                                    <span className="text-[10.5px] font-medium text-ub-muted">{tile.label}</span>
                                 </span>
                                 <span className="font-ub-display text-xl font-semibold text-ub-text">
                                     {tile.count}

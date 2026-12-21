@@ -72,6 +72,11 @@ export function partMeta(partId: number): PartMeta {
     return PART_META.find((p) => p.id === partId) ?? PART_META[0];
 }
 
+/** Roman numeral for a part (empty for the Foreword). */
+export function partNumeral(partId: number): string {
+    return ['', 'I', 'II', 'III', 'IV'][partId] ?? '';
+}
+
 export function partIdForPaper(paperId: number): number {
     if (paperId <= 0) return 0;
     if (paperId < 32) return 1;
@@ -170,20 +175,12 @@ export function sameRef(a: SectionRef | null | undefined, b: SectionRef | null |
     );
 }
 
-export function refKey(ref: SectionRef): string {
-    return `${ref.partId}-${ref.paperId}-${ref.sectionNumber}`;
-}
 
 /** Human label for a paper: "Foreword" or "Paper 132". */
 export function paperLabel(paperId: number): string {
     return paperId === 0 ? 'Foreword' : `Paper ${paperId}`;
 }
 
-export function sectionLabel(section: Section): string {
-    return section.section_number === 0
-        ? section.title
-        : `${section.section_number}. ${section.title}`;
-}
 
 /** Portion of the book completed, 0..1, based on paper position. */
 export function refProgress(ref: SectionRef, sectionCount = 0, sectionIndexInPaper = 0): number {

@@ -7,16 +7,12 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import type { Part, SectionLocation } from '../types';
-import { loadCombined, loadPart, PART_META, sectionIndex, sameRef } from '../lib/book';
+import { loadCombined, loadPart, PART_META, partNumeral, sectionIndex, sameRef } from '../lib/book';
 import { useApp } from '../state/AppContext';
 import { Icon, Spinner } from './ui';
 import { useDebouncedValue } from '../lib/hooks';
 
 const PAPER_KEY = (partId: number, paperId: number) => `${partId}-${paperId}`;
-
-export function partNumeral(partId: number): string {
-    return ['', 'I', 'II', 'III', 'IV'][partId] ?? '';
-}
 
 export function BookTree({ onNavigate }: { onNavigate?: () => void }) {
     const { openSection, current, bookmarks } = useApp();
@@ -114,7 +110,7 @@ export function BookTree({ onNavigate }: { onNavigate?: () => void }) {
                         value={filter}
                         onChange={(event) => setFilter(event.target.value)}
                         placeholder="Filter papers & sections"
-                        className="h-11 w-full rounded-ub-sm border border-transparent bg-ub-surface-sunken pr-2 pl-8 text-[12px] text-ub-text placeholder:text-ub-muted focus:border-ub-primary focus:outline-none sm:h-8"
+                        className="h-11 w-full rounded-ub-sm border border-transparent bg-ub-surface-sunken pr-2 pl-8 text-[16px] text-ub-text placeholder:text-ub-muted focus:border-ub-primary focus:outline-none sm:h-8 sm:text-[12px]"
                     />
                 </label>
             </div>
@@ -253,7 +249,7 @@ export function BookTree({ onNavigate }: { onNavigate?: () => void }) {
                                                                                     <Icon
                                                                                         name="bookmark"
                                                                                         size={11}
-                                                                                        className="shrink-0 text-ub-accent"
+                                                                                        className="shrink-0 text-ub-primary"
                                                                                     />
                                                                                 )}
                                                                             </button>

@@ -184,7 +184,7 @@ export function SearchPalette() {
                     aria-label="Search the book"
                     autoComplete="off"
                     spellCheck={false}
-                    className="h-13 min-h-12 w-full bg-transparent text-[15px] text-ub-text placeholder:text-ub-muted focus:outline-none"
+                    className="h-13 min-h-12 w-full bg-transparent text-[16px] text-ub-text placeholder:text-ub-muted focus:outline-none sm:text-[15px]"
                 />
                 {searching ? (
                     <Spinner size={14} className="shrink-0 text-ub-muted" />

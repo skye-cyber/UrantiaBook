@@ -11,46 +11,10 @@ import type { Section } from '../types';
 import { globalEventBus } from '../../../Globals/eventBus';
 import { ubook } from '../../../common/ubook';
 import { useApp } from '../state/AppContext';
+import { splitIntoChunks } from '../lib/tts';
 import { Icon, Spinner } from './ui';
 
 type Status = 'idle' | 'loading' | 'playing' | 'paused';
-
-/** Split text into chunks under `maxLength`, preferring sentence breaks. */
-export function splitIntoChunks(text: string, maxLength: number): string[] {
-    const chunks: string[] = [];
-    const sentences = text.match(/[^.!?]+[.!?]+["')\]]*\s*|[^.!?]+$/g) ?? [text];
-    let current = '';
-
-    const flush = () => {
-        if (current.trim()) chunks.push(current.trim());
-        current = '';
-    };
-
-    for (const sentence of sentences) {
-        if (`${current} ${sentence}`.trim().length <= maxLength) {
-            current = `${current} ${sentence}`.trim();
-            continue;
-        }
-        flush();
-        if (sentence.length <= maxLength) {
-            current = sentence;
-            continue;
-        }
-        // A single sentence longer than the limit: split on word boundaries.
-        let buffer = '';
-        for (const word of sentence.split(/\s+/)) {
-            if (`${buffer} ${word}`.trim().length > maxLength) {
-                if (buffer) chunks.push(buffer);
-                buffer = word;
-            } else {
-                buffer = `${buffer} ${word}`.trim();
-            }
-        }
-        current = buffer;
-    }
-    flush();
-    return chunks;
-}
 
 export function ReadAloudBar({ section, paperTitle }: { section: Section; paperTitle: string }) {
     const { toast, settings } = useApp();

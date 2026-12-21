@@ -5,7 +5,7 @@
 
 import type { Settings, ThemeMode } from '../types';
 import { persistGet, persistSet, STORAGE_KEYS } from './persist';
-import { isTauri, prefersDark, prefersReducedMotion } from './env';
+import { isTauri, prefersDark } from './env';
 import { ubook } from '../../../common/ubook';
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -138,6 +138,3 @@ export function applyTheme(mode: ThemeMode): 'light' | 'dark' {
     return resolved;
 }
 
-export function effectiveReducedMotion(settings: Settings): boolean {
-    return settings.appearance.reducedMotion || prefersReducedMotion();
-}

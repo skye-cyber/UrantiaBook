@@ -31,10 +31,6 @@ const ICON_PATHS = {
     highlight: <><path d="M5 21h14" /><path d="M7.5 16.5l-1 3.5 3.5-1L19 10l-2.5-2.5z" /></>,
     settings: <><circle cx="12" cy="12" r="3" /><path d="M12 3v2.2M12 18.8V21M4.2 7.5l1.9 1.1M17.9 15.4l1.9 1.1M4.2 16.5l1.9-1.1M17.9 8.6l1.9-1.1" /></>,
     sun: <><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></>,
-    moon: <path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z" />,
-    monitor: <><rect x="3" y="4" width="18" height="12" rx="1.5" /><path d="M9 20h6M12 16v4" /></>,
-    minus: <path d="M5 12h14" />,
-    plus: <><path d="M12 5v14" /><path d="M5 12h14" /></>,
     check: <path d="M5 13l4 4L19 7" />,
     trash: <><path d="M4 7h16" /><path d="M9 7V4h6v3" /><path d="M6 7l1 13h10l1-13" /><path d="M10 11v6M14 11v6" /></>,
     copy: <><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V5h10" /></>,
@@ -45,7 +41,6 @@ const ICON_PATHS = {
     stop: <rect x="6" y="6" width="12" height="12" rx="1.5" />,
     'arrow-left': <><path d="M20 12H5" /><path d="M11 6l-6 6 6 6" /></>,
     'arrow-right': <><path d="M4 12h15" /><path d="M13 6l6 6-6 6" /></>,
-    more: <><circle cx="5" cy="12" r="1.2" fill="currentColor" stroke="none" /><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none" /><circle cx="19" cy="12" r="1.2" fill="currentColor" stroke="none" /></>,
     history: <><path d="M3.5 12a8.5 8.5 0 108.5-8.5A8.4 8.4 0 006 6" /><path d="M3.5 3.5V7H7" /><path d="M12 8v4.5l3 2" /></>,
     shuffle: <><path d="M4 6h3l10 12h3" /><path d="M17 15l3 3-3 3" /><path d="M4 18h3l3-3.6" /><path d="M14 8.6L17 6h3" /><path d="M17 3l3 3-3 3" /></>,
     list: <><path d="M9 6h11M9 12h11M9 18h11" /><circle cx="4.5" cy="6" r="1" fill="currentColor" stroke="none" /><circle cx="4.5" cy="12" r="1" fill="currentColor" stroke="none" /><circle cx="4.5" cy="18" r="1" fill="currentColor" stroke="none" /></>,
@@ -53,9 +48,6 @@ const ICON_PATHS = {
     info: <><circle cx="12" cy="12" r="9" /><path d="M12 11v5" /><circle cx="12" cy="8" r="0.9" fill="currentColor" stroke="none" /></>,
     alert: <><path d="M12 3l10 18H2z" /><path d="M12 9v5" /><circle cx="12" cy="17.5" r="0.9" fill="currentColor" stroke="none" /></>,
     edit: <><path d="M4 20h4L20 8l-4-4L4 16z" /><path d="M13.5 6.5l4 4" /></>,
-    filter: <path d="M3 5h18l-7 8v6l-4 2v-8z" />,
-    clock: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5.5l3.5 2" /></>,
-    sparkle: <><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z" /><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z" /></>,
     quote: <><path d="M7 7h4v5H8c0 2 1 3 3 3" /><path d="M14 7h4v5h-3c0 2 1 3 3 3" /></>,
     external: <><path d="M14 4h6v6" /><path d="M20 4l-9 9" /><path d="M19 14v6H4V5h6" /></>,
     eye: <><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" /><circle cx="12" cy="12" r="3" /></>,
@@ -110,7 +102,7 @@ const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
     secondary:
         'bg-ub-surface-raised text-ub-text border border-ub-border hover:bg-ub-surface-sunken',
     ghost: 'text-ub-text-soft hover:bg-ub-surface-sunken hover:text-ub-text',
-    danger: 'bg-ub-danger text-white hover:opacity-90',
+    danger: 'bg-ub-danger text-white hover:opacity-90 dark:text-[#10131c]',
     subtle: 'bg-ub-primary-soft text-ub-primary hover:brightness-95 dark:hover:brightness-110',
 };
 
@@ -142,7 +134,7 @@ export function Button({
 }: ButtonProps) {
     return (
         <button
-            className={`inline-flex items-center justify-center font-medium select-none transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ub-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-ub-bg disabled:opacity-45 disabled:pointer-events-none ${BUTTON_VARIANTS[variant]} ${BUTTON_SIZES[size]} ${block ? 'w-full' : ''} ${className}`}
+            className={`inline-flex items-center justify-center font-medium select-none transition-colors duration-150 active:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ub-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-ub-bg disabled:opacity-45 disabled:pointer-events-none ${BUTTON_VARIANTS[variant]} ${BUTTON_SIZES[size]} ${block ? 'w-full' : ''} ${className}`}
             {...rest}
         >
             {icon && <Icon name={icon} size={size === 'sm' ? 15 : 17} />}
@@ -174,7 +166,7 @@ export function IconButton({
                 ? 'border border-ub-border bg-ub-surface-raised text-ub-text-soft'
                 : active
                     ? 'bg-ub-primary-soft text-ub-primary'
-                    : 'text-ub-text-soft hover:bg-ub-surface-sunken hover:text-ub-text';
+                    : 'text-ub-text-soft hover:bg-ub-surface-sunken hover:text-ub-text active:bg-ub-surface-sunken';
     return (
         <button
             type="button"
@@ -207,7 +199,7 @@ export function Segmented<T extends string>({
 }) {
     return (
         <div
-            role="tablist"
+            role="group"
             aria-label={ariaLabel}
             className={`inline-flex items-center gap-0.5 rounded-ub-md bg-ub-surface-sunken p-0.5 ${className}`}
         >
@@ -216,8 +208,7 @@ export function Segmented<T extends string>({
                 return (
                     <button
                         key={option.value}
-                        role="tab"
-                        aria-selected={selected}
+                        aria-pressed={selected}
                         onClick={() => onChange(option.value)}
                         className={`min-h-11 flex-1 rounded-[7px] px-3 text-[13px] font-medium whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ub-primary/60 sm:min-h-8 ${
                             selected
@@ -268,7 +259,7 @@ export function Switch({
                 <span
                     aria-hidden="true"
                     className={`relative block h-6 w-11 rounded-full transition-colors duration-200 group-focus-visible:ring-2 group-focus-visible:ring-ub-primary/60 group-focus-visible:ring-offset-2 group-focus-visible:ring-offset-ub-surface ${
-                        checked ? 'bg-ub-primary' : 'bg-ub-border-strong'
+                        checked ? 'bg-ub-switch-on' : 'bg-ub-border-strong'
                     }`}
                 >
                     <span
@@ -346,7 +337,7 @@ export function Select<T extends string>({
                     id={id}
                     value={value}
                     onChange={(event) => onChange(event.target.value as T)}
-                    className="h-11 w-full appearance-none rounded-ub-md border border-ub-border bg-ub-surface-raised px-3 pr-9 text-sm text-ub-text focus:border-ub-primary focus:outline-none focus:ring-2 focus:ring-ub-primary/30 sm:h-10"
+                    className="h-11 w-full appearance-none rounded-ub-md border border-ub-border bg-ub-surface-raised px-3 pr-9 text-base text-ub-text focus:border-ub-primary focus:outline-none focus:ring-2 focus:ring-ub-primary/30 sm:h-10 sm:text-sm"
                 >
                     {options.map((option) => (
                         <option key={option.value} value={option.value}>
@@ -388,6 +379,11 @@ export function Modal({
 }) {
     const panelRef = useRef<HTMLDivElement>(null);
     const previousFocus = useRef<HTMLElement | null>(null);
+    // Callers usually pass a fresh arrow function. Keeping it in a ref means
+    // typing inside a modal does not tear down and re-run the focus effect
+    // (which would steal focus back to the first control on every keystroke).
+    const onCloseRef = useRef(onClose);
+    onCloseRef.current = onClose;
 
     useEffect(() => {
         if (!open) return;
@@ -399,7 +395,7 @@ export function Modal({
         const onKeyDown = (event: KeyboardEvent) => {
             if (event.key === 'Escape') {
                 event.stopPropagation();
-                onClose();
+                onCloseRef.current();
                 return;
             }
             if (event.key !== 'Tab' || !panel) return;
@@ -422,23 +418,28 @@ export function Modal({
             document.removeEventListener('keydown', onKeyDown, true);
             previousFocus.current?.focus?.();
         };
-    }, [open, onClose]);
+    }, [open]);
 
     if (!open) return null;
 
-    // The wrapper must cover the whole viewport in every variant, otherwise the
-    // backdrop only dims the panel itself (notably for the left drawer).
+    // The wrapper covers the visible viewport in every variant, otherwise the
+    // backdrop only dims the panel itself (notably for the left drawer), and
+    // bottom sheets can hide behind the on-screen keyboard. `--app-height`
+    // follows visualViewport when the keyboard opens.
     const position =
         variant === 'full'
-            ? 'inset-0 items-stretch justify-center sm:p-6'
+            ? 'top-0 right-0 left-0 items-stretch justify-center sm:p-6'
             : variant === 'sheet'
-                ? 'inset-x-0 bottom-0 items-end justify-center sm:inset-0 sm:items-center sm:p-6'
+                ? 'top-0 right-0 left-0 items-end justify-center sm:items-center sm:p-6'
                 : variant === 'drawer'
-                    ? 'inset-0 items-stretch justify-start'
-                    : 'inset-0 items-center justify-center p-4 sm:p-6';
+                    ? 'top-0 right-0 left-0 items-stretch justify-start'
+                    : 'top-0 right-0 left-0 items-center justify-center p-4 sm:p-6';
 
     return createPortal(
-        <div className={`fixed ${position} z-[100] flex`}>
+        <div
+            className={`fixed ${position} z-[100] flex`}
+            style={{ height: 'var(--app-height)' }}
+        >
             <div
                 className="absolute inset-0 bg-black/45 ub-animate-fade"
                 onClick={onClose}

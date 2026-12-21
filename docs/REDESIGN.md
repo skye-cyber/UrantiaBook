@@ -199,6 +199,7 @@ and headings, a system sans for UI, a mono for paragraph references.
 | `--ub-accent-soft` | `#F3E9D2` | highlight fill |
 | `--ub-danger` | `#A6453B` | destructive |
 | `--ub-success` | `#2E6F54` | confirmations |
+| `--ub-rose` | `#A84E6E` | favourite identity (hearts) |
 
 **Dark palette**
 
@@ -220,6 +221,7 @@ and headings, a system sans for UI, a mono for paragraph references.
 | `--ub-accent-soft` | `#342C1C` |
 | `--ub-danger` | `#E08A80` |
 | `--ub-success` | `#7BC4A4` |
+| `--ub-rose` | `#E7A0B8` |
 
 **Reading themes** (independent of the app theme, applied to the reader paper)
 
@@ -495,6 +497,8 @@ Improvements made after the first verification pass.
 | 17 | Reference grammar is `paper[:section[.paragraph]]` | Natural-language parsing | It is exactly how the book cites itself, so it is unambiguous and cheap. |
 | 18 | Paper contents lives in the reader header | A separate page | It is a local aid while reading; a page would add navigation noise. |
 | 19 | A failed search chunk shows a message instead of crashing | Let the error boundary handle it | Search is an overlay; a missing chunk should never take the reader down. |
+| 20 | Favourites use a rose token, not the gold accent | Reuse `--ub-accent` | Gold already means highlights and part marks; favourites need their own identity (the owner asked for a pinkish heart). |
+| 21 | App icon is a rounded square with transparent corners | Full opaque square | Task bars and launchers display the icon shape directly; an opaque square reads as a generic block. The runtime window/tray PNGs were also opaque squares and were replaced with the same rounded mark. |
 
 **Verification**
 - `npm run type-check` and `npm run build:react` pass.
@@ -515,3 +519,57 @@ Improvements made after the first verification pass.
 - The backup parser drops a malformed position, keeps a valid one, and rejects
   an unknown format version.
 - The reference row is 358 px wide in a 390 px viewport: no overflow.
+
+---
+
+## 6. Mobile pass and detail audit
+
+**Mobile-specific changes**
+- Form fields use 16 px text on phones (and the denser desktop size from
+  `sm:`), which prevents iOS/WebKit from auto-zooming when an input is
+  focused. Applies to search, contents filter, saved filter, note composers and
+  selects.
+- The modal layer is anchored to `--app-height` instead of the layout
+  viewport, so bottom sheets and the search field stay above the on-screen
+  keyboard on platforms that do not resize the layout viewport.
+- Removed the grey tap flash, set `touch-action: manipulation`, stopped
+  accidental label selection on buttons while keeping all form fields and book
+  text selectable, and added press feedback to buttons and the bottom
+  navigation.
+- Re-checked every screen at 390×844: all interactive targets are ≥44 px and
+  nothing overflows horizontally.
+
+**Detail audit fixes**
+- The modal focus effect no longer depends on the caller's `onClose` identity.
+  Previously, typing one character in the note editor re-ran the effect and
+  moved focus to the close button, discarding the rest of the edit.
+- `--ub-paper-muted`, `--ub-paper-border` and `--ub-paper-highlight` are mapped
+  into the Tailwind theme. The paper subtitle, metadata and divider were
+  previously rendering with missing utilities (invisible divider, full-strength
+  subtitle).
+- Dark-mode danger buttons use ink text (7.17:1) instead of white (≈2.6:1), and
+  the checked switch track is darkened in dark mode (white knob 5.61:1).
+- Arrow-key section navigation is ignored while any dialog is open.
+- The top bar labels the empty reader "Read", not "Settings".
+- The continue card falls back to part/paper metadata when no history entry
+  exists.
+- Bookmarks use one identity (primary) in the top bar and the contents tree.
+- The sidebar shortcut shows `⌘K` on Apple platforms.
+- Every Saved empty state offers the same action: continue reading, or browse
+  the book when nothing has been read.
+- Segmented controls and Saved tabs use honest `role="group"` +
+  `aria-pressed` instead of the tabs pattern without tab behaviour.
+- Helper exports moved out of component files (`buildSegments` →
+  `lib/highlights.ts`, `splitIntoChunks` → `lib/tts.ts`, `partNumeral` →
+  `lib/book.ts`), which stops full page reloads during development.
+- Removed unused icons, helpers, hooks and the unused `resolvedTheme` context
+  field.
+
+**Verification**
+- `npm run type-check` and `npm run build:react` pass.
+- `ui-shot` at 390×844 for Home, Reader, Search, Saved and Settings: 0 hard
+  problems; only the intentionally `sr-only` skip link is flagged.
+- Typing a character in the note editor keeps focus in the textarea
+  (`restored noteZ`); the paper subtitle resolves to `#6F6B60` and the divider
+  to `#E6DFD0`; ArrowRight with the paper-contents dialog open does not change
+  the section.

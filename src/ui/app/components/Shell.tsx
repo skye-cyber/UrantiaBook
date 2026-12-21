@@ -10,6 +10,7 @@ import type { View } from '../types';
 import { useApp } from '../state/AppContext';
 import { useAppHeight } from '../lib/hooks';
 import { refProgress } from '../lib/book';
+import { isMacPlatform } from '../lib/env';
 import { BookTree } from './BookTree';
 import { Icon, IconButton, Kbd, Modal, Spinner, type IconName } from './ui';
 import { Toasts } from './Toasts';
@@ -105,7 +106,7 @@ function Sidebar() {
                 >
                     <Icon name="search" size={15} />
                     <span className="flex-1 truncate">Search the book</span>
-                    <Kbd>Ctrl K</Kbd>
+                    <Kbd>{isMacPlatform() ? '⌘K' : 'Ctrl K'}</Kbd>
                 </button>
             </div>
 
@@ -194,7 +195,13 @@ function TopBar() {
                         </div>
                     ) : (
                         <p className="truncate font-ub-display text-[15px] font-semibold text-ub-text">
-                            {view.name === 'home' ? 'The Urantia Book' : view.name === 'saved' ? 'Saved' : 'Settings'}
+                            {view.name === 'home'
+                                ? 'The Urantia Book'
+                                : view.name === 'saved'
+                                    ? 'Saved'
+                                    : view.name === 'read'
+                                        ? 'Read'
+                                        : 'Settings'}
                         </p>
                     )}
                 </div>
@@ -228,7 +235,7 @@ function BottomNav() {
                             key={item.view}
                             onClick={() => navigate({ name: item.view } as View)}
                             aria-current={active ? 'page' : undefined}
-                            className={`relative flex min-h-11 flex-col items-center justify-center gap-0.5 text-[10px] font-medium transition-colors ${
+                            className={`relative flex min-h-11 flex-col items-center justify-center gap-0.5 text-[10px] font-medium transition-colors active:bg-ub-surface-sunken ${
                                 active ? 'text-ub-primary' : 'text-ub-muted hover:text-ub-text'
                             }`}
                         >

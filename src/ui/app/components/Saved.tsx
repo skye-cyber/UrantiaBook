@@ -139,6 +139,7 @@ export function Saved() {
         removeHighlight,
         confirm,
         navigate,
+        progress,
     } = useApp();
     const [filter, setFilter] = useState('');
     const [editingNote, setEditingNote] = useState<NoteRecord | null>(null);
@@ -229,6 +230,21 @@ export function Saved() {
 
     const isFiltering = query.length > 0;
 
+    // Shared empty-state action: return to the reader at the last place, or
+    // browse the book when nothing has been read yet.
+    const emptyAction = (
+        <Button
+            variant="secondary"
+            size="sm"
+            onClick={() => {
+                if (progress) void openSection(progress.ref, { restoreScroll: true });
+                else navigate({ name: 'home' });
+            }}
+        >
+            {progress ? 'Continue reading' : 'Browse the book'}
+        </Button>
+    );
+
     return (
         <div className="h-full overflow-y-auto overscroll-contain">
             <div className="mx-auto w-full max-w-2xl px-5 pt-7 pb-16 sm:px-8 sm:pt-9">
@@ -251,13 +267,13 @@ export function Saved() {
                             onChange={(event) => setFilter(event.target.value)}
                             placeholder="Filter saved items"
                             aria-label="Filter saved items"
-                            className="h-11 w-full rounded-ub-md border border-ub-border bg-ub-surface-raised pr-2 pl-8 text-[12.5px] text-ub-text placeholder:text-ub-muted focus:border-ub-primary focus:outline-none sm:h-9"
+                            className="h-11 w-full rounded-ub-md border border-ub-border bg-ub-surface-raised pr-2 pl-8 text-[16px] text-ub-text placeholder:text-ub-muted focus:border-ub-primary focus:outline-none sm:h-9 sm:text-[12.5px]"
                         />
                     </div>
                 </div>
 
                 <div
-                    role="tablist"
+                    role="group"
                     aria-label="Saved item type"
                     className="mt-3 grid grid-cols-2 gap-1.5 pb-1 sm:flex sm:flex-wrap"
                 >
@@ -266,8 +282,7 @@ export function Saved() {
                         return (
                             <button
                                 key={tab.id}
-                                role="tab"
-                                aria-selected={active}
+                                aria-pressed={active}
                                 onClick={() => setSavedTab(tab.id)}
                                 className={`flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-full border px-3 text-[12px] font-medium transition-colors sm:min-h-9 ${
                                     active
@@ -312,13 +327,7 @@ export function Saved() {
                                         ? 'Try a different filter.'
                                         : `Use the ${savedTab === 'bookmarks' ? 'bookmark' : 'heart'} button while reading to save a section here.`
                                 }
-                                action={
-                                    !isFiltering ? (
-                                        <Button variant="secondary" size="sm" onClick={() => navigate({ name: 'read' })}>
-                                            Open the reader
-                                        </Button>
-                                    ) : undefined
-                                }
+                                action={!isFiltering ? emptyAction : undefined}
                             />
                         )
                     ) : savedTab === 'notes' ? (
@@ -358,6 +367,7 @@ export function Saved() {
                                         ? 'Try a different filter.'
                                         : 'Select text while reading and choose Note to keep your thoughts here.'
                                 }
+                                action={!isFiltering ? emptyAction : undefined}
                             />
                         )
                     ) : highlightItems.length > 0 ? (
@@ -392,6 +402,7 @@ export function Saved() {
                                     ? 'Try a different filter.'
                                     : 'Select a passage while reading and pick a colour to highlight it.'
                             }
+                            action={!isFiltering ? emptyAction : undefined}
                         />
                     )}
                 </div>
@@ -438,7 +449,7 @@ export function Saved() {
                                     }
                                 }
                             }}
-                            className="w-full resize-none rounded-ub-md border border-ub-border bg-ub-surface-raised px-3 py-2.5 text-sm text-ub-text focus:border-ub-primary focus:outline-none focus:ring-2 focus:ring-ub-primary/30"
+                            className="w-full resize-none rounded-ub-md border border-ub-border bg-ub-surface-raised px-3 py-2.5 text-base text-ub-text focus:border-ub-primary focus:outline-none focus:ring-2 focus:ring-ub-primary/30 sm:text-sm"
                         />
                         <div className="mt-4 flex justify-end gap-2">
                             <Button variant="ghost" onClick={() => setEditingNote(null)}>

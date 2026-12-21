@@ -75,7 +75,7 @@ export function NoteComposer({
                         }}
                         rows={4}
                         placeholder="What do you want to remember about this passage?"
-                        className="w-full resize-none rounded-ub-md border border-ub-border bg-ub-surface-raised px-3 py-2.5 text-sm text-ub-text placeholder:text-ub-muted focus:border-ub-primary focus:outline-none focus:ring-2 focus:ring-ub-primary/30"
+                        className="w-full resize-none rounded-ub-md border border-ub-border bg-ub-surface-raised px-3 py-2.5 text-base text-ub-text placeholder:text-ub-muted focus:border-ub-primary focus:outline-none focus:ring-2 focus:ring-ub-primary/30 sm:text-sm"
                     />
 
                     <div className="mt-4 flex items-center justify-between">

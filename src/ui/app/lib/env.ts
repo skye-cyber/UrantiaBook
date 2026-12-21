@@ -9,8 +9,9 @@
 export const isTauri = (): boolean =>
     typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window;
 
-export const isTouch = (): boolean =>
-    typeof window !== 'undefined' && ('ontouchstart' in window || navigator.maxTouchPoints > 0);
+/** Apple platforms use the Command key, everyone else Control. */
+export const isMacPlatform = (): boolean =>
+    typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
 
 export const prefersDark = (): boolean =>
     typeof window !== 'undefined' &&

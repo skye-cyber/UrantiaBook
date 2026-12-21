@@ -15,7 +15,7 @@ import {
     useState,
     type CSSProperties,
 } from 'react';
-import type { Highlight, HighlightColor, Paragraph, SectionLocation } from '../types';
+import type { Highlight, Paragraph, SectionLocation } from '../types';
 import {
     findSection,
     loadPart,
@@ -24,46 +24,13 @@ import {
     type LocatedSection,
 } from '../lib/book';
 import { isTauri } from '../lib/env';
+import { buildSegments } from '../lib/highlights';
 import { useApp } from '../state/AppContext';
 import { Button, DialogHeader, EmptyState, Icon, Modal, Spinner } from './ui';
 import { TypographyMenu } from './TypographyMenu';
 import { SelectionToolbar } from './SelectionToolbar';
 import { NoteComposer, type NoteQuote } from './NoteComposer';
 import { ReadAloudBar } from './ReadAloudBar';
-
-interface Segment {
-    text: string;
-    color?: HighlightColor;
-}
-
-/** Split a paragraph into plain and highlighted segments. */
-export function buildSegments(text: string, highlights: Highlight[]): Segment[] {
-    const ranges = highlights
-        .map((highlight) => {
-            const start =
-                typeof highlight.start === 'number' && highlight.start >= 0
-                    ? highlight.start
-                    : text.indexOf(highlight.text);
-            const length =
-                typeof highlight.length === 'number' && highlight.length > 0
-                    ? highlight.length
-                    : highlight.text.length;
-            return { start, end: start + length, color: highlight.color };
-        })
-        .filter((range) => range.start >= 0 && range.end > range.start && range.end <= text.length)
-        .sort((a, b) => a.start - b.start);
-
-    const segments: Segment[] = [];
-    let cursor = 0;
-    for (const range of ranges) {
-        if (range.start < cursor) continue; // overlapping highlight: keep the first
-        if (range.start > cursor) segments.push({ text: text.slice(cursor, range.start) });
-        segments.push({ text: text.slice(range.start, range.end), color: range.color });
-        cursor = range.end;
-    }
-    if (cursor < text.length) segments.push({ text: text.slice(cursor) });
-    return segments.length > 0 ? segments : [{ text }];
-}
 
 /**
  * Render plain text, styling bracketed attribution notes like
@@ -271,6 +238,8 @@ export function Reader() {
             const target = event.target as HTMLElement | null;
             if (target?.closest('input, textarea, select, [contenteditable="true"]')) return;
             if (typographyOpen || noteQuote) return;
+            // Any open dialog (paper contents, confirm, ...) owns the keyboard.
+            if (document.querySelector('[role="dialog"]')) return;
 
             if (event.key === 'Escape' && focusMode) {
                 event.preventDefault();
@@ -378,7 +347,7 @@ export function Reader() {
             {focusMode && (
                 <button
                     onClick={() => setFocusMode(false)}
-                    className="fixed top-[calc(var(--safe-top)+10px)] right-3 z-30 flex h-10 items-center gap-1.5 rounded-full border border-ub-border bg-ub-surface-raised/95 px-3.5 text-[11.5px] font-medium text-ub-text shadow-ub-md backdrop-blur"
+                    className="fixed top-[calc(var(--safe-top)+10px)] right-3 z-30 flex h-11 items-center gap-1.5 rounded-full border border-ub-border bg-ub-surface-raised/95 px-3.5 text-[11.5px] font-medium text-ub-text shadow-ub-md backdrop-blur sm:h-10"
                 >
                     <Icon name="close" size={13} /> Exit focus
                 </button>
@@ -426,7 +395,7 @@ export function Reader() {
                                         aria-label={favourited ? 'Remove from favourites' : 'Add to favourites'}
                                         aria-pressed={favourited}
                                         title={favourited ? 'Remove from favourites' : 'Add to favourites'}
-                                        className={`${paperButton} ${favourited ? 'text-ub-accent' : ''}`}
+                                        className={`${paperButton} ${favourited ? 'text-ub-rose' : ''}`}
                                     >
                                         <Icon
                                             name="heart"

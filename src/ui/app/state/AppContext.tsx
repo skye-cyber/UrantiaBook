@@ -92,7 +92,6 @@ interface AppContextValue {
     ready: boolean;
     settings: Settings;
     setSetting: <K extends keyof Settings>(section: K, patch: Partial<Settings[K]>) => void;
-    resolvedTheme: 'light' | 'dark';
 
     view: View;
     navigate: (view: View) => void;
@@ -169,7 +168,6 @@ export function useApp(): AppContextValue {
 export function AppProvider({ children }: { children: ReactNode }) {
     const [ready, setReady] = useState(false);
     const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
-    const [resolvedTheme, setResolvedTheme] = useState<'light' | 'dark'>('light');
     const [view, setView] = useState<View>({ name: 'home' });
     const [current, setCurrent] = useState<SectionLocation | null>(null);
     const [pendingScroll, setPendingScroll] = useState<PendingScroll | null>(null);
@@ -227,9 +225,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
             setSettings(loadedSettings);
             applyTheme(loadedSettings.appearance.theme);
-            setResolvedTheme(
-                document.documentElement.classList.contains('dark') ? 'dark' : 'light',
-            );
             setProgress(savedProgress);
             setHistory(savedHistory);
             setBookmarks(savedBookmarks);
@@ -268,12 +263,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
     // ---- theme ----------------------------------------------------------
     useEffect(() => {
-        const resolved = applyTheme(settings.appearance.theme);
-        setResolvedTheme(resolved);
+        applyTheme(settings.appearance.theme);
         if (settings.appearance.theme !== 'system') return;
         const media = window.matchMedia('(prefers-color-scheme: dark)');
         const onChange = () => {
-            setResolvedTheme(applyTheme('system'));
+            applyTheme('system');
         };
         media.addEventListener('change', onChange);
         return () => media.removeEventListener('change', onChange);
@@ -309,7 +303,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
             setSettings(next);
             void saveSettings(next);
             if (section === 'appearance' && 'theme' in patch) {
-                setResolvedTheme(applyTheme(next.appearance.theme));
+                applyTheme(next.appearance.theme);
             }
         },
         [],
@@ -687,7 +681,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
             ready,
             settings,
             setSetting,
-            resolvedTheme,
             view,
             navigate,
             current,
@@ -738,7 +731,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
             ready,
             settings,
             setSetting,
-            resolvedTheme,
             view,
             navigate,
             current,
