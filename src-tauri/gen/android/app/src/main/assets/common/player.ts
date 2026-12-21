@@ -8,6 +8,7 @@ let pauseTime = 0;
 let startTime = 0;
 let isManualStop = false;
 let currentOffset = 0;
+let playbackRate = 1;
 
 function playFrom(offset = 0): void {
     if (!audioBuffer || !audioContext) return;
@@ -17,8 +18,10 @@ function playFrom(offset = 0): void {
     }
     sourceNode = audioContext.createBufferSource();
     sourceNode.buffer = audioBuffer;
+    sourceNode.playbackRate.value = playbackRate;
     sourceNode.connect(audioContext.destination);
-    startTime = audioContext.currentTime - offset;
+    // Anchor in buffer time, not wall time, so playbackRate is accounted for.
+    startTime = audioContext.currentTime - offset / playbackRate;
     currentOffset = offset;
 
     sourceNode.onended = () => {
@@ -56,7 +59,7 @@ export const playerApi = {
         if (sourceNode && audioContext) {
             isManualStop = true;
             sourceNode.stop();
-            pauseTime = audioContext.currentTime - startTime;
+            pauseTime = (audioContext.currentTime - startTime) * playbackRate;
             sourceNode = undefined;
         }
         return 'paused';
@@ -104,4 +107,18 @@ export const playerApi = {
     getDuration: (): number => audioBuffer?.duration || 0,
     getCurrentTime: (): number => currentOffset,
     isPlaying: (): boolean => sourceNode !== undefined && !isManualStop,
+    /** Playback speed for generated speech (1 = normal). */
+    setPlaybackRate: (rate: number): void => {
+        const next = Math.min(3, Math.max(0.25, rate));
+        if (sourceNode && audioContext) {
+            // Re-anchor so pause/resume keep working after a rate change.
+            const now = audioContext.currentTime;
+            const position = (now - startTime) * playbackRate;
+            playbackRate = next;
+            sourceNode.playbackRate.value = next;
+            startTime = now - position / next;
+        } else {
+            playbackRate = next;
+        }
+    },
 };
